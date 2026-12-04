@@ -2,7 +2,7 @@ using UnityEngine;
 
 /*
  * Feng Lee
- * 11/12/26
+ * 12/3/26
  * Create code for Mobile Game project
 */
 

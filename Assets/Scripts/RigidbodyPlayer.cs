@@ -1,10 +1,20 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/*
+ * Feng Lee
+ * 12/3/26
+ * Create code for Mobile Game project and move my main character
+*/
+
+// It seems I've run to an issue where I wanted to stop my Main Character to jump infinitely since it's was a bug. I followed
+// a previous lecture notes that handle the issue and I took a lot of trial and error into it but it still would jump infinitely.
+
 public class RigidbodyPlayer : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 10f;
     [SerializeField] private float jumpForce = 6f;
+    [SerializeField] private LayerMask groundLayer;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
@@ -65,13 +75,23 @@ public class RigidbodyPlayer : MonoBehaviour
 
     private void Jump()
     {
-        if (jumpPressed)
+        if (jumpPressed && IsGrounded())
         {
             Vector2 velocity = rb.linearVelocity;
             velocity.y = jumpForce;
             rb.linearVelocity = velocity;
-
-            jumpPressed = false;
         }
+
+        jumpPressed = false;
+    }
+
+    private bool IsGrounded()
+    {
+        bool grounded = false;
+
+        if (Physics2D.Raycast(transform.position, Vector2.down, 1.1f))
+        grounded = true;
+
+        return grounded;
     }
 }
